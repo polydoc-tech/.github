@@ -10,6 +10,8 @@ name: Guard
 # Renovate moves the pin with a digest PR.
 #
 # A private repository adds `with: public-scrub: false`.
+# A caller the Ubicloud GitHub App is installed on may add
+# `ubicloud: ${{ vars.UBICLOUD == 'on' }}` to run the jobs there.
 
 on:
   workflow_call:
@@ -20,6 +22,18 @@ on:
           repository, so a private one sets this to false and keeps the other checks.
         type: boolean
         default: true
+      ubicloud:
+        description: >-
+          Run every job on a Ubicloud runner instead of a GitHub-hosted one. The caller
+          decides, because the switch is its own repository variable and the Ubicloud GitHub
+          App is installed per repository: a caller the App does not cover leaves this false,
+          or its jobs wait for a runner that never comes.
+
+          A boolean rather than a runner label, so both labels stay written out on each
+          `runs-on` line, where a check that reads `runs-on` values can see which machines
+          these jobs can run on.
+        type: boolean
+        default: false
       source-paths:
         description: >-
           Path prefixes, separated by spaces, that hold the repository's source code. On a pull
@@ -34,7 +48,7 @@ permissions:
 
 jobs:
   content:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,7 +81,7 @@ jobs:
         run: node .guard/scripts/check-session-paths.mjs .
 
   workflows:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -125,7 +139,7 @@ jobs:
         run: '"$RUNNER_TEMP/actionlint" -color'
 
   secrets:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -157,7 +171,7 @@ jobs:
   # other event the job is skipped, which a required check counts as passed.
   dependencies:
     if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       # The test merge commit and its first parent, the base it is compared with.
@@ -184,7 +198,7 @@ jobs:
   # it to go green on its own also calls lockfile-age-rerun.yml on a schedule.
   lockfile-age:
     if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     # Reading a whole yarn.lock of 1012 entries took 174 s on a laptop on 2026-11-23.
     timeout-minutes: 20
     steps:
@@ -211,7 +225,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' && inputs.source-paths != ''
       && github.event.pull_request.user.type != 'Bot'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.ubicloud && 'ubicloud-standard-2' || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       # The test merge commit and its first parent, the base it is compared with.
