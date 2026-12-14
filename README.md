@@ -199,12 +199,5 @@ The body is read as with the new-dependency check. Locally:
 
 ## Renovate presets
 
-The tool repos extend `github>polydoc-tech/renovate-config`. The two presets here are for
-repos that want this older base:
-
-- `default.json` (`local>polydoc-tech/.github`): weekly schedule, dependency dashboard,
-  semantic commits, grouped patch, minor and major updates, security alerts labelled and
-  assigned. No auto-merge.
-- `automerge.json` (`local>polydoc-tech/.github:automerge`): extends the base and adds
-  auto-merge for patch and digest updates (and security updates) once CI passes. Only use
-  this in repos that run a check on `pull_request`, otherwise updates merge with no gate.
+Each repo of the account that runs Renovate extends `github>polydoc-tech/renovate-config`. This
+repo holds no Renovate preset.
