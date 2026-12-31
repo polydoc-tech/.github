@@ -7,7 +7,7 @@ webhooks.
 The API is a hosted service. This account holds the open-source integrations for it:
 
 - [polydoc-mcp](https://github.com/polydoc-tech/polydoc-mcp): MCP server for Claude Desktop,
-  Claude Code, Cursor and other MCP clients (`npx -y polydoc-mcp`)
+  Claude Code, Grok Build (formerly Cursor) and other MCP clients (`npx -y polydoc-mcp`)
 - [n8n-nodes-polydoc](https://github.com/polydoc-tech/n8n-nodes-polydoc): n8n community node
 - [zapier-polydoc](https://github.com/polydoc-tech/zapier-polydoc),
   [make-polydoc](https://github.com/polydoc-tech/make-polydoc),
