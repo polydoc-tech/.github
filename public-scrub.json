@@ -1,4 +1,13 @@
 {
-  "publicOwners": ["gitleaks", "liberationfonts", "microsoft", "polydoc-tech", "rhysd"],
+  "publicOwners": [
+    "gitleaks",
+    "google",
+    "googlefonts",
+    "liberationfonts",
+    "microsoft",
+    "notofonts",
+    "polydoc-tech",
+    "rhysd"
+  ],
   "agentFiles": ["AGENTS.md", "CLAUDE.md"]
 }
